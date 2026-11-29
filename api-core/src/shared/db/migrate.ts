@@ -7,7 +7,8 @@ async function main() {
   await pool.end();
 }
 
-main().catch((error) => {
-  console.error("Migration failed:", error);
+main().catch(async (err) => {
+  console.error("Migration failed:", err);
+  await pool.end();
   process.exit(1);
 });

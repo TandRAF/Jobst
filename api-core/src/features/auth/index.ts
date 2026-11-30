@@ -1,7 +1,8 @@
 import { Router } from "express";
-import { requestCodeRoute } from "./request-code/request-code.route.js";
+import { registerRoute } from "./register/register.route.js";
+import { checkEmailRoute } from "./check-email/check-email.route.js";
 
 export const authRouter = Router();
 
-authRouter.use(requestCodeRoute);
-// later: authRouter.use(verifyCodeRoute); authRouter.use(logoutRoute);
+authRouter.use(registerRoute);
+authRouter.use(checkEmailRoute);
